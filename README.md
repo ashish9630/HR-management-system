@@ -1,26 +1,55 @@
 # HR Management System
 
-A full-stack HR Management System developed using Django REST Framework and React.js to manage employees, leave requests, payroll records, and company assets efficiently.
+A full-stack HR Management System built using Django REST Framework and React.js. The application helps organizations manage employees, leave requests, payroll records, company assets, and HR operations from a centralized dashboard.
 
 ## Features
 
-- Employee Management
-  - Add, update, delete, and view employees
+### Employee Management
+- Add Employee
+- Update Employee Details
+- Delete Employee
+- Search Employees
+- View Employee Records
 
-- Leave Management
-  - Apply, approve, and track leave requests
+### Leave Management
+- Apply Leave
+- Approve/Reject Leave Requests
+- Leave History Tracking
 
-- Payroll Management
-  - Manage employee salary and payroll records
+### Payroll Management
+- Manage Salary Records
+- Payroll Tracking
+- Payroll Reports
 
-- Asset Management
-  - Assign and track company assets
+### Asset Management
+- Assign Assets to Employees
+- Track Asset Status
+- Asset Return Management
+- Asset History Records
 
-- Dashboard
-  - Employee, leave, payroll, and asset statistics
+### Dashboard
+- Employee Statistics
+- Leave Statistics
+- Payroll Summary
+- Asset Summary
 
-- Authentication
-  - Secure login and role-based access
+### Authentication & Security
+- User Registration
+- User Login
+- JWT Authentication
+- Protected APIs
+- Role-Based Access Control
+
+### Email Notifications
+- SMTP Email Integration
+- Automated Email Notifications
+- Account-Related Emails
+
+### Data Export
+- Export Employee Data
+- Export Leave Records
+- Export Payroll Records
+- Export Asset Records
 
 ## Technology Stack
 
@@ -29,19 +58,46 @@ A full-stack HR Management System developed using Django REST Framework and Reac
 - Tailwind CSS
 - React Router DOM
 - Recharts
+- Lucide React
 
 ### Backend
 - Django
 - Django REST Framework
+- JWT Authentication
 
 ### Database
 - SQLite
 
+### Additional Services
+- SMTP Email Service
+
 ## Installation
 
-### Backend
+### Backend Setup
 
 ```bash
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
+```
+
+### Frontend Setup
+
+```bash
+npm install
+npm run dev
+```
+
+## Future Enhancements
+
+- Attendance Management
+- PDF Report Generation
+- Employee Self-Service Portal
+- Advanced Analytics Dashboard
+
+## Author
+
+Ashish Gupta
+
+Full Stack Python Developer
+Django | React | REST APIs
