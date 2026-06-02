@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            padding:20px;
+            color:#333;
+        }
+
+        .salary-container{
+            max-width:900px;
+            margin:auto;
+            background:white;
+            border-radius:10px;
+            overflow:hidden;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header{
+            background:#1f3b73;
+            color:white;
+            padding:25px;
+            text-align:center;
+        }
+
+        .header h1{
+            margin:0;
+            font-size:32px;
+        }
+
+        .header h3{
+            margin-top:8px;
+            font-weight:normal;
+        }
+
+        .info-section{
+            padding:20px;
+        }
+
+        table{
+            width:100%;
+            border-collapse: collapse;
+            margin-top:20px;
+        }
+
+        th, td{
+            border:1px solid #dcdcdc;
+            padding:12px;
+            text-align:left;
+        }
+
+        th{
+            background:#dce6f5;
+            color:#1f3b73;
+        }
+
+        .section-title{
+            margin-top:30px;
+            font-size:20px;
+            color:#1f3b73;
+            border-left:5px solid #1f3b73;
+            padding-left:10px;
+        }
+
+        .summary{
+            margin-top:30px;
+            display:flex;
+            justify-content:space-between;
+            gap:20px;
+        }
+
+        .card{
+            flex:1;
+            background:#eef3fb;
+            padding:20px;
+            border-radius:10px;
+            text-align:center;
+        }
+
+        .card h2{
+            margin:0;
+            color:#1f3b73;
+        }
+
+        .card p{
+            font-size:22px;
+            font-weight:bold;
+            margin-top:10px;
+        }
+
+        .net{
+            margin-top:30px;
+            background:#1f3b73;
+            color:white;
+            padding:20px;
+            text-align:center;
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        .footer{
+            text-align:center;
+            padding:15px;
+            font-size:14px;
+            color:#777;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="salary-container">
+
+    <div class="header">
+        <h1>Employee Asset Management</h1>
+        <h3>Salary Slip</h3>
+    </div>
+
+    <div class="info-section">
+
+        <!-- Employee Details -->
+        <div class="section-title">Employee Details</div>
+
+        <table>
+            <tr>
+                <th>Employee Name</th>
+                <td>{{ payroll.employee.username }}</td>
+
+                <th>Employee ID</th>
+                <td>{{ payroll.employee.id }}</td>
+            </tr>
+
+            <tr>
+                <th>Email</th>
+                <td>{{ payroll.employee.email }}</td>
+
+                {% comment %} <th>Department</th>
+                <td>{{ payroll.employee.department }}</td> {% endcomment %}
+            </tr>
+
+            <tr>
+                <th>Month</th>
+                <td>{{ payroll.month }}</td>
+
+                <th>Year</th>
+                <td>{{ payroll.year }}</td>
+            </tr>
+        </table>
+
+
+        <!-- Earnings -->
+        <div class="section-title">Earnings</div>
+
+        <table>
+            <tr>
+                <th>Earnings</th>
+                <th>Amount (₹)</th>
+            </tr>
+
+            <tr>
+                <td>Basic Salary</td>
+                <td>{{ payroll.basic_salary }}</td>
+            </tr>
+
+            <tr>
+                <td>HRA</td>
+                <td>{{ payroll.hra }}</td>
+            </tr>
+
+            {% comment %} <tr>
+                <td>Bonus</td>
+                <td>{{ payroll.bonus }}</td>
+            </tr>
+
+            <tr>
+                <td>Other Allowance</td>
+                <td>{{ payroll.other_allowance }}</td>
+            </tr> {% endcomment %}
+        </table>
+
+
+        <!-- Deductions -->
+        <div class="section-title">Deductions</div>
+
+        <table>
+            <tr>
+                <th>Deduction</th>
+                <th>Amount (₹)</th>
+            </tr>
+
+            <tr>
+                <td>PF</td>
+                <td>{{ payroll.pf }}</td>
+            </tr>
+
+            <tr>
+                <td>Professional Tax</td>
+                <td>{{ payroll.pt }}</td>
+            </tr>
+
+            {% comment %} <tr>
+                <td>ESI</td>
+                <td>{{ payroll.esi }}</td>
+            </tr> {% endcomment %}
+
+            <tr>
+                <td>Insurance</td>
+                <td>{{ payroll.insurance }}</td>
+            </tr>
+        </table>
+
+
+        <!-- Summary -->
+        <div class="summary">
+
+            <div class="card">
+                <h2>Gross Salary</h2>
+                <p>₹ {{ payroll.gross_salary }}</p>
+            </div>
+
+            <div class="card">
+                <h2>Total Deduction</h2>
+                <p>₹ {{ payroll.total_deduction }}</p>
+            </div>
+
+        </div>
+
+
+        <!-- Net Salary -->
+        <div class="net">
+            NET SALARY : ₹ {{ payroll.net_salary }}
+        </div>
+
+    </div>
+
+    <div class="footer">
+        This Slip generated HR.
+    </div>
+
+</div>
+
+</body>
+</html>
